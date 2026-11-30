@@ -639,10 +639,10 @@ try:
     API_ID = int(os.getenv("API_ID"))
     API_HASH = os.getenv("API_HASH")
     BOT_TOKEN = os.getenv("BOT_TOKEN")
-    CHANNEL_USERNAME = os.getenv("CHANNEL_USERNAME", "-1003218692169")
+    CHANNEL_USERNAME = os.getenv("CHANNEL_USERNAME", "-1003910270666")
     GROUP_USERNAME = os.getenv("GROUP_USERNAME")
     EXTRA_CHANNEL    = os.getenv("EXTRA_CHANNEL")
-    PUBLIC_LOG_CHANNEL_ID = int(os.getenv("PUBLIC_LOG_CHANNEL_ID", "-1003294827585"))
+    PUBLIC_LOG_CHANNEL_ID = int(os.getenv("PUBLIC_LOG_CHANNEL_ID", "-1004380972032"))
     CHANNEL_VIP = int(os.getenv("CHANNEL_VIP", "-1002709095559"))
     CHANNEL_CADANGAN = os.getenv("CHANNEL_CADANGAN")
 except (TypeError, ValueError) as e:
@@ -1487,18 +1487,37 @@ IMG_DIR.mkdir(exist_ok=True)
 
 THUMB_DIR = IMG_DIR
 
+# === GITHUB THUMBNAIL ===
+GITHUB_IMG_BASE = (
+    "https://raw.githubusercontent.com/BangsaBacolBot/"
+    "BangsaBacolBot/39e6467c758c929088ae49509e70b405661ec2f0/Img"
+)
+
+DEFAULT_THUMB_URL = f"{GITHUB_IMG_BASE}/default.jpg"
+
+
 def get_thumb_path(filename: str) -> str:
     if not filename:
-        return str(IMG_DIR / "default.jpg")
+        return DEFAULT_THUMB_URL
+
     filename = str(filename).strip()
-    # remote URL -> return as-is
-    if filename.startswith("http://") or filename.startswith("https://"):
+
+    # Remote URL -> return as-is
+    if filename.startswith(("http://", "https://")):
         return filename
-    # absolute path -> return as-is
+
+    # Absolute local path -> return as-is
     if os.path.isabs(filename):
         return filename
-    # otherwise treat as name inside IMG_DIR
-    return str(IMG_DIR / filename)
+
+    # Filename -> local IMG_DIR
+    local_path = IMG_DIR / filename
+
+    if local_path.exists():
+        return str(local_path)
+
+    # Fallback -> GitHub
+    return f"{GITHUB_IMG_BASE}/{filename}"
 
 async def safe_edit_markup(message, new_markup):
     try:
@@ -3482,7 +3501,7 @@ async def process_addvip(client, message, kode, link, keys_required, media_count
     thumb_to_send = get_thumb_path(thumb_filename)
 
     # ✅ Kirim ke Channel Publik
-    GROUP_ID = -1003218692169
+    GROUP_ID = -1003910270666
     caption_public = CAPTION_BROADCAST.format(kode=kode, media_count=media_count)
 
     if thumb_to_send:
@@ -3807,7 +3826,7 @@ async def cb_collectvip_confirm(client, cq):
         await cq.answer("✅ Disimpan!")
 
             # === Kirim log publik ===
-        GROUP_ID = -1003218692169
+        GROUP_ID = -1003910270666
         thumb_to_send = sess.get("thumbnail")
 
         if keys_required == 0:  # Stellar Free
@@ -8254,4 +8273,3 @@ if __name__ == "__main__":
         logger.error(f"Terjadi kesalahan fatal saat menjalankan bot: {e}")
     finally:
         app.stop()
-
