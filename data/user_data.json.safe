@@ -1,7 +1,7 @@
 {
   "7112438057": {
     "username": "QueenCwans",
-    "xp": 148,
+    "xp": 152,
     "badge": "Shimmer 🥉",
     "last_xp_dates": {
       "ping": "2025-09-08",
@@ -15,18 +15,19 @@
       "bot": "2025-10-26",
       "panduan": "2025-09-16",
       "request": "2025-08-25",
-      "listvip": "2026-11-29",
-      "qris": "2025-09-15",
+      "listvip": "2026-12-01",
+      "qris": "2026-12-01",
       "free": "2025-09-08",
       "freekey": "2025-09-10",
       "myvip": "2026-02-05",
       "search": "2026-11-30",
-      "claimbio": "2025-09-18"
+      "claimbio": "2025-09-18",
+      "claim": "2026-12-01"
     },
-    "last_seen": "2026-11-30T17:45:49.846772+07:00",
-    "key": 16,
+    "last_seen": "2026-12-01T23:30:33.115552+07:00",
+    "key": 18,
     "saldo_key": 2,
-    "last_weekly_claim": 1757065979,
+    "last_weekly_claim": 1796082707,
     "last_xp_notified": {
       "freekey": true,
       "profile": true,
@@ -12308,9 +12309,9 @@
   },
   "5142544359": {
     "username": "n14151192",
-    "xp": 108,
+    "xp": 109,
     "badge": "Shimmer 🥉",
-    "last_seen": "2026-11-29T10:16:42.625809+07:00",
+    "last_seen": "2026-12-01T18:08:36.610681+07:00",
     "last_xp_dates": {
       "start": "2025-10-14",
       "panduan": "2025-10-14",
@@ -12333,9 +12334,10 @@
       "unlock_laelbigmo": "2025-10-05",
       "about": "2025-10-15",
       "bot": "2025-10-15",
-      "claimbio": "2025-10-14"
+      "claimbio": "2025-10-14",
+      "unlock_nonabispak": "2026-12-01"
     },
-    "key": 22,
+    "key": 16,
     "last_weekly_claim": 1795922204,
     "vip_unlocked": [
       "babyla",
@@ -12365,7 +12367,8 @@
       "auliarr",
       "carolineabg",
       "cewekantor",
-      "chaabrut"
+      "chaabrut",
+      "nonabispak"
     ],
     "supporter": false,
     "supporter_since": 0,
@@ -18398,9 +18401,9 @@
   },
   "5712164112": {
     "username": "-",
-    "xp": 18,
+    "xp": 19,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-29T21:07:50.986875+07:00",
+    "last_seen": "2026-11-30T21:39:32.140640+07:00",
     "last_xp_dates": {
       "start": "2026-11-29",
       "listvip": "2026-11-29",
@@ -18408,18 +18411,19 @@
       "unlock_marianhot": "2025-10-20",
       "myvip": "2026-11-29",
       "freekey": "2026-11-29",
-      "claimbio": "2026-11-29",
+      "claimbio": "2026-11-30",
       "joinvip": "2026-11-29",
       "panduan": "2026-11-29",
       "qris": "2026-11-29"
     },
-    "key": 2,
+    "key": 3,
     "last_weekly_claim": 1795960636,
     "vip_unlocked": [
       "marianhot"
     ],
     "supporter_since": 1795960625,
-    "supporter": true
+    "supporter": true,
+    "last_daily_bio_claim": 1796049572
   },
   "7384987553": {
     "username": "-",
@@ -29644,16 +29648,16 @@
   },
   "7229172600": {
     "username": "jjyap881",
-    "xp": 470,
+    "xp": 471,
     "badge": "Stellar 🥈",
-    "last_seen": "2026-11-29T22:34:22.126046+07:00",
+    "last_seen": "2026-12-01T22:56:41.560986+07:00",
     "last_xp_dates": {
       "start": "2025-10-26",
       "claim": "2026-11-29",
       "freekey": "2025-10-26",
       "profile": "2026-11-29",
       "listvip": "2026-11-29",
-      "myvip": "2025-10-26",
+      "myvip": "2026-12-01",
       "random": "2025-10-26",
       "qris": "2025-10-26",
       "joinvip": "2025-10-26",
@@ -40043,11 +40047,11 @@
   },
   "8823089738": {
     "username": "noorman8907",
-    "xp": 4,
+    "xp": 5,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-30T17:47:25.486287+07:00",
+    "last_seen": "2026-12-01T20:28:03.266489+07:00",
     "last_xp_dates": {
-      "listvip": "2026-11-30",
+      "listvip": "2026-12-01",
       "lapor": "2026-11-28"
     }
   },
@@ -40066,35 +40070,40 @@
   },
   "5280408410": {
     "username": "arya98082",
-    "xp": 6,
+    "xp": 8,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-30T17:53:04.624516+07:00",
+    "last_seen": "2026-12-01T23:09:20.318105+07:00",
     "last_xp_dates": {
-      "myvip": "2026-11-29",
+      "myvip": "2026-12-01",
       "listvip": "2026-11-30",
-      "qris": "2026-11-28"
-    }
+      "qris": "2026-11-28",
+      "profile": "2026-12-01"
+    },
+    "supporter": false,
+    "supporter_since": 0
   },
   "8861886735": {
     "username": "kohnpoutine",
-    "xp": 7,
+    "xp": 10,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-29T15:20:37.101564+07:00",
+    "last_seen": "2026-12-01T17:43:50.245673+07:00",
     "last_xp_dates": {
       "start": "2026-11-28",
       "claim": "2026-11-28",
-      "listvip": "2026-11-28",
-      "profile": "2026-11-29",
+      "listvip": "2026-12-01",
+      "profile": "2026-12-01",
       "unlock_nabilaimani": "2026-11-28",
-      "unlock_chelsyaadila": "2026-11-29"
+      "unlock_chelsyaadila": "2026-11-29",
+      "unlock_naurandhf": "2026-12-01"
     },
-    "key": 0,
+    "key": 1,
     "last_weekly_claim": 1795873248,
     "supporter": false,
     "supporter_since": 0,
     "vip_unlocked": [
       "nabilaimani",
-      "chelsyaadila"
+      "chelsyaadila",
+      "naurandhf"
     ]
   },
   "8681735846": {
@@ -40116,11 +40125,11 @@
   },
   "1072461747": {
     "username": "gggggg985",
-    "xp": 3,
+    "xp": 4,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-29T01:49:04.145802+07:00",
+    "last_seen": "2026-12-01T21:52:53.572439+07:00",
     "last_xp_dates": {
-      "listvip": "2026-11-29",
+      "listvip": "2026-12-01",
       "claim": "2026-11-29",
       "myvip": "2026-11-29"
     },
@@ -40175,27 +40184,28 @@
   },
   "5903543058": {
     "username": "jwoOoOOOo123",
-    "xp": 17,
+    "xp": 32,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-29T11:55:36.714517+07:00",
+    "last_seen": "2026-12-01T19:13:55.121608+07:00",
     "last_xp_dates": {
-      "start": "2026-11-29",
-      "claim": "2026-11-29",
-      "listvip": "2026-11-29",
-      "panduan": "2026-11-29",
+      "start": "2026-12-01",
+      "claim": "2026-12-01",
+      "listvip": "2026-12-01",
+      "panduan": "2026-12-01",
       "unlock_naurandhf": "2026-11-29",
       "unlock_chelsyaadila": "2026-11-29",
-      "profile": "2026-11-29",
+      "profile": "2026-12-01",
       "myvip": "2026-11-29",
-      "about": "2026-11-29",
-      "bot": "2026-11-29",
-      "ping": "2026-11-29",
-      "lapor": "2026-11-29",
-      "request": "2026-11-29",
-      "search": "2026-11-29",
-      "claimbio": "2026-11-29",
-      "freekey": "2026-11-29",
-      "qris": "2026-11-29"
+      "about": "2026-12-01",
+      "bot": "2026-12-01",
+      "ping": "2026-12-01",
+      "lapor": "2026-12-01",
+      "request": "2026-12-01",
+      "search": "2026-12-01",
+      "claimbio": "2026-12-01",
+      "freekey": "2026-12-01",
+      "qris": "2026-12-01",
+      "joinvip": "2026-12-01"
     },
     "key": 0,
     "last_weekly_claim": 1795927225,
@@ -40242,14 +40252,15 @@
   },
   "7106724536": {
     "username": "rsyrf",
-    "xp": 9999999999,
+    "xp": 10000000002,
     "badge": "Starlord 🥇",
-    "last_seen": "2026-11-29T14:19:19.644436+07:00",
+    "last_seen": "2026-12-01T23:44:50.996416+07:00",
     "last_xp_dates": {
-      "listvip": "2026-11-29",
-      "search": "2026-11-29",
+      "listvip": "2026-12-01",
+      "search": "2026-12-01",
       "profile": "2026-11-29",
-      "lapor": "2026-11-29"
+      "lapor": "2026-11-29",
+      "ping": "2026-12-01"
     },
     "supporter": false,
     "supporter_since": 0,
@@ -40259,17 +40270,18 @@
   },
   "7350168526": {
     "username": "Bobongendut",
-    "xp": 2,
+    "xp": 4,
     "badge": "Stranger 🔰",
-    "last_seen": "2026-11-29T15:11:52.457876+07:00",
+    "last_seen": "2026-11-30T21:45:05.165803+07:00",
     "last_xp_dates": {
-      "claimbio": "2026-11-29",
-      "claim": "2026-11-29"
+      "claimbio": "2026-11-30",
+      "claim": "2026-11-30"
     },
     "supporter": true,
     "supporter_since": 1795939912,
-    "key": 2,
-    "last_weekly_claim": 1795939891
+    "key": 3,
+    "last_weekly_claim": 1795939891,
+    "last_daily_bio_claim": 1796049899
   },
   "5743035652": {
     "username": "h0ppey",
@@ -40401,5 +40413,94 @@
     },
     "key": 2,
     "last_weekly_claim": 1796001702
+  },
+  "6279189907": {
+    "username": "aalll99999",
+    "xp": 3,
+    "badge": "Stranger 🔰",
+    "last_seen": "2026-11-30T22:47:46.124038+07:00",
+    "last_xp_dates": {
+      "start": "2026-11-30",
+      "listvip": "2026-11-30",
+      "panduan": "2026-11-30"
+    }
+  },
+  "7306411472": {
+    "username": "Cocacolauuuuubj",
+    "xp": 4,
+    "badge": "Stranger 🔰",
+    "last_seen": "2026-12-01T00:24:56.851339+07:00",
+    "last_xp_dates": {
+      "claim": "2026-12-01",
+      "listvip": "2026-12-01",
+      "start": "2026-12-01",
+      "profile": "2026-12-01"
+    },
+    "key": 2,
+    "last_weekly_claim": 1796059468,
+    "supporter": false,
+    "supporter_since": 0
+  },
+  "7399480591": {
+    "username": "Mirzaf09",
+    "xp": 4,
+    "badge": "Stranger 🔰",
+    "last_seen": "2026-12-01T04:32:47.042479+07:00",
+    "last_xp_dates": {
+      "listvip": "2026-12-01",
+      "claim": "2026-12-01",
+      "profile": "2026-12-01",
+      "unlock_ainahijab": "2026-12-01"
+    },
+    "key": 0,
+    "last_weekly_claim": 1796074312,
+    "supporter": false,
+    "supporter_since": 0,
+    "vip_unlocked": [
+      "ainahijab"
+    ]
+  },
+  "7460963686": {
+    "username": "-",
+    "xp": 6,
+    "badge": "Stranger 🔰",
+    "last_seen": "2026-12-01T06:34:13.460298+07:00",
+    "last_xp_dates": {
+      "claimbio": "2026-12-01",
+      "claim": "2026-12-01",
+      "freekey": "2026-12-01",
+      "listvip": "2026-12-01",
+      "start": "2026-12-01",
+      "myvip": "2026-12-01"
+    },
+    "supporter": false,
+    "supporter_since": 0,
+    "key": 2,
+    "last_weekly_claim": 1796079691
+  },
+  "8954372983": {
+    "username": "zannemali",
+    "xp": 2,
+    "badge": "Stranger 🔰",
+    "last_seen": "2026-12-01T17:36:39.114048+07:00",
+    "last_xp_dates": {
+      "start": "2026-12-01",
+      "listvip": "2026-12-01"
+    }
+  },
+  "6559983042": {
+    "username": "gokilboss",
+    "xp": 3,
+    "badge": "Stranger 🔰",
+    "last_xp_dates": {
+      "myvip": "2026-12-01",
+      "listvip": "2026-12-01",
+      "unlock_liyapunk": "2026-12-01"
+    },
+    "key": 3,
+    "last_seen": "2026-12-01T22:40:33.514020+07:00",
+    "vip_unlocked": [
+      "liyapunk"
+    ]
   }
 }
