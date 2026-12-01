@@ -632,6 +632,38 @@ OWNER_IDS = _parse_ids("OWNER_ID")
 ALLOWED_IDS = _parse_ids("ALLOWED_IDS")
 
 # ================================
+# DYNAMIC ADMIN SYSTEM
+# ================================
+
+ADMIN_FILE = Path("data/admin_ids.json")
+
+def load_dynamic_admins():
+    if not ADMIN_FILE.exists():
+        return []
+
+    try:
+        with open(ADMIN_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return [int(uid) for uid in data]
+    except Exception as e:
+        logger.error(f"Gagal load admin: {e}")
+        return []
+
+def save_dynamic_admins():
+    ADMIN_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    tmp = ADMIN_FILE.with_suffix(".tmp")
+
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(sorted(set(ADMIN_IDS)), f, indent=2)
+
+    os.replace(tmp, ADMIN_FILE)
+
+
+# Gabungkan admin ENV dan admin dinamis
+ADMIN_IDS = list(set(ADMIN_IDS + load_dynamic_admins()))
+
+# ================================
 # Konfigurasi Lingkungan
 # ================================
 
@@ -1255,12 +1287,12 @@ logger.info("Logger initialized! 🚀")
 
 # --- Consolidated permission helpers (letakkan setelah env & user_data helper) ---
 def is_admin(message) -> bool:
-    """Return True kalau pengirim adalah owner atau termasuk ADMIN_IDS."""
     try:
-        uid = message.from_user.id if getattr(message, "from_user", None) else 0
+        uid = message.from_user.id if message.from_user else 0
     except Exception:
         uid = 0
-    return (uid == OWNER_IDS) or (uid in ADMIN_IDS)
+
+    return uid in OWNER_IDS or uid in ADMIN_IDS
 
 def is_owner(ctx) -> bool:
     """Cek apakah user termasuk owner"""
@@ -1269,6 +1301,102 @@ def is_owner(ctx) -> bool:
     except Exception:
         return False
     return uid in OWNER_IDS
+
+# ================================
+# ADD ADMIN COMMAND
+# ================================
+
+@app.on_message(filters.command("addadmin") & filters.private)
+async def add_admin_cmd(client, message):
+
+    # Hanya OWNER yang boleh menambahkan admin
+    if not is_owner(message):
+        return await message.reply(
+            "❌ Command ini khusus OWNER."
+        )
+
+    target_id = None
+
+    # Bisa menggunakan reply pesan
+    if message.reply_to_message:
+        if message.reply_to_message.from_user:
+            target_id = message.reply_to_message.from_user.id
+
+    # Bisa menggunakan ID atau username
+    elif len(message.command) >= 2:
+        target = message.command[1]
+
+        try:
+            user = await client.get_users(target)
+            target_id = user.id
+        except Exception:
+            return await message.reply(
+                "❌ User tidak ditemukan."
+            )
+
+    else:
+        return await message.reply(
+            "⚠️ Format penggunaan:\n\n"
+            "<code>/addadmin USER_ID</code>\n"
+            "atau\n"
+            "Reply pesan pengguna dengan <code>/addadmin</code>",
+            parse_mode=ParseMode.HTML
+        )
+
+    # Cek jika sudah admin
+    if target_id in ADMIN_IDS:
+        return await message.reply(
+            "⚠️ Pengguna tersebut sudah menjadi ADMIN."
+        )
+
+    if target_id in OWNER_IDS:
+        return await message.reply(
+            "⚠️ Pengguna tersebut sudah menjadi OWNER."
+        )
+
+    # Tambahkan admin
+    ADMIN_IDS.append(target_id)
+
+    # Simpan permanen
+    try:
+        save_dynamic_admins()
+    except Exception as e:
+        ADMIN_IDS.remove(target_id)
+
+        logger.error(f"Gagal menyimpan admin: {e}")
+
+        return await message.reply(
+            "❌ Gagal menyimpan data admin."
+        )
+
+    # Notifikasi OWNER
+    await message.reply(
+        "┏━━━━━━━━━━━━━━━━━━\n"
+        "┃ 👑 <b>ADMIN BERHASIL DITAMBAHKAN</b>\n"
+        "┗━━━━━━━━━━━━━━━━━━\n\n"
+        f"🆔 User ID: <code>{target_id}</code>\n"
+        f"👥 Total Admin: <b>{len(ADMIN_IDS)}</b>\n\n"
+        "✅ Data tersimpan permanen.\n"
+        "🚀 Admin langsung aktif tanpa restart bot.",
+        parse_mode=ParseMode.HTML
+    )
+
+    # Notifikasi admin baru
+    try:
+        await client.send_message(
+            target_id,
+            "🎉 <b>SELAMAT!</b>\n\n"
+            "Kamu sekarang telah ditambahkan sebagai "
+            "<b>ADMIN BangsaBacolBot</b>.\n\n"
+            "Gunakan akses admin dengan bijak.",
+            parse_mode=ParseMode.HTML
+        )
+    except Exception:
+        pass
+
+    logger.info(
+        f"OWNER {message.from_user.id} menambahkan ADMIN {target_id}"
+    )
 
 def is_starlord(user_id: int) -> bool:
     data = load_user_data()
@@ -2194,6 +2322,7 @@ async def help_menu(client, message):
 ━━━━━━━━━━━━━━━━━━━━━━
 • <code>/setowner</code> → Tambah owner  
 • <code>/unsetowner</code> → Hapus owner  
+• <code>/addadmin</code> → Tambah Admin  
 
 ━━━━━━━━━━━━━━━━━━━━━━
 ℹ️ <b>CATATAN PENTING</b>
@@ -8182,7 +8311,7 @@ async def unknown_or_fallback(client, message: Message):
             "about", "canceltopup", "request", "bot", "search", "free", "listvip", "claimbio",
             "stats", "log", "dashboard", "cancelgift", "healthcheck", "claim", "whois",
             "freekey", "giftkey", "hasil_request", "mute", "unmute", "batal", "qris",
-            "badwords",
+            "badwords", "addadmin",
             # VIP Management
             "addvip", "delvip", "add", "delete", "prune_logs", "setowner",
             "reload_badwords", "reload_interaction", "reset_top", "unsetowner", "deluserkoleksi",
